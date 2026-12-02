@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane styleClass="app-shell" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.DashboardController" prefHeight="800.0" prefWidth="1280.0">
+   <left>
+      <VBox spacing="8.0" styleClass="sidebar" prefWidth="250.0">
+         <padding><Insets bottom="18.0" left="16.0" right="16.0" top="24.0" /></padding>
+         <children>
+            <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="brand-block">
+               <children>
+                  <StackPane styleClass="brand-mark"><children><Label styleClass="brand-mark-text" text="A" /></children></StackPane>
+                  <VBox spacing="2.0"><children>
+                     <Label styleClass="sidebar-title" text="AUTOHAUS" />
+                     <Label styleClass="sidebar-subtitle" text="Sistem Pemesanan Kendaraan" />
+                  </children></VBox>
+               </children>
+            </HBox>
+            <Separator styleClass="sidebar-separator" />
+            <Label styleClass="nav-section-title" text="MENU UTAMA" />
+            <Button maxWidth="Infinity" onAction="#handleDashboard" styleClass="nav-button nav-active" text="⌂   Dashboard" />
+            <Button maxWidth="Infinity" onAction="#handleKelolaPenjualan" styleClass="nav-button" text="▣   Transaksi / SPK" />
+            <Button maxWidth="Infinity" onAction="#handleKelolaBuyer" styleClass="nav-button" text="♙   Data Buyer" />
+            <Label styleClass="nav-section-title" text="PENGELOLAAN" />
+            <Button maxWidth="Infinity" onAction="#handleKelolaProduk" styleClass="nav-button" text="◇   Data Kendaraan" />
+            <Button maxWidth="Infinity" onAction="#handleKelolaSeller" styleClass="nav-button" text="♧   Data Seller" />
+            <Region VBox.vgrow="ALWAYS" />
+            <Separator styleClass="sidebar-separator" />
+            <VBox spacing="3.0" styleClass="user-card"><children>
+               <Label styleClass="user-caption" text="MASUK SEBAGAI" />
+               <Label fx:id="lblUser" styleClass="sidebar-user" text="-" />
+            </children></VBox>
+            <Button maxWidth="Infinity" onAction="#handleLogout" styleClass="nav-button logout-button" text="⇥   Keluar" />
+         </children>
+      </VBox>
+   </left>
+   <center>
+      <VBox styleClass="workspace">
+         <children>
+            <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="top-header">
+               <padding><Insets bottom="17.0" left="28.0" right="30.0" top="17.0" /></padding>
+               <children>
+                  <Label styleClass="header-brand" text="Autohaus" />
+                  <Label styleClass="header-divider" text="/" />
+                  <Label styleClass="header-context" text="Sistem Pemesanan Kendaraan" />
+                  <Region HBox.hgrow="ALWAYS" />
+               </children>
+            </HBox>
+            <TabPane fx:id="tabPane" styleClass="workspace-tabs" tabClosingPolicy="ALL_TABS" VBox.vgrow="ALWAYS">
+               <tabs>
+                  <Tab closable="false" text="Dashboard">
+                     <content>
+                        <VBox spacing="20.0" styleClass="dashboard-page">
+                           <padding><Insets bottom="28.0" left="28.0" right="28.0" top="26.0" /></padding>
+                           <children>
+                              <HBox alignment="CENTER_LEFT" spacing="8.0" styleClass="breadcrumb">
+                                 <children><Label styleClass="breadcrumb-strong" text="Dashboard" />
+                                    <Label text="/" /><Label text="Ringkasan sistem" /></children>
+                              </HBox>
+                              <HBox alignment="CENTER_LEFT" spacing="20.0" styleClass="hero-card">
+                                 <padding><Insets bottom="28.0" left="32.0" right="30.0" top="28.0" /></padding>
+                                 <children>
+                                    <VBox spacing="14.0" HBox.hgrow="ALWAYS">
+                                       <children>
+                                          <Label styleClass="hero-eyebrow" text="AUTOHAUS  •  SISTEM PEMESANAN" />
+                                          <Label styleClass="hero-title" text="Selamat datang di Autohaus!" wrapText="true" />
+                                          <Label styleClass="hero-description" text="Kelola kendaraan, pelanggan, dan transaksi pemesanan dalam satu tempat." wrapText="true" />
+                                          <Button onAction="#handleKelolaPenjualan" styleClass="hero-button" text="＋   Buat Transaksi" />
+                                       </children>
+                                    </VBox>
+                                    <StackPane styleClass="hero-art" minWidth="170.0" prefWidth="220.0" minHeight="170.0">
+                                       <children>
+                                          <Label styleClass="hero-car-icon" text="🚘" />
+                                          <Label styleClass="hero-art-caption" text="DRIVE YOUR JOURNEY" />
+                                       </children>
+                                    </StackPane>
+                                 </children>
+                              </HBox>
+                              <VBox spacing="12.0">
+                                 <children>
+                                    <Label styleClass="section-heading" text="Layanan Utama" />
+                                    <HBox spacing="14.0" styleClass="summary-row">
+                                       <children>
+                                          <VBox spacing="8.0" styleClass="summary-card" HBox.hgrow="ALWAYS">
+                                             <children><Label styleClass="summary-icon" text="▣" /><Label styleClass="summary-title" text="Pemesanan" />
+                                                <Label styleClass="summary-description" text="Buat transaksi dan susun SPK kendaraan." wrapText="true" />
+                                                <Button onAction="#handleKelolaPenjualan" styleClass="card-link" text="Buka transaksi  →" /></children>
+                                          </VBox>
+                                          <VBox spacing="8.0" styleClass="summary-card" HBox.hgrow="ALWAYS">
+                                             <children><Label styleClass="summary-icon" text="♙" /><Label styleClass="summary-title" text="Buyer" />
+                                                <Label styleClass="summary-description" text="Kelola data dan riwayat pelanggan." wrapText="true" />
+                                                <Button onAction="#handleKelolaBuyer" styleClass="card-link" text="Kelola buyer  →" /></children>
+                                          </VBox>
+                                          <VBox spacing="8.0" styleClass="summary-card" HBox.hgrow="ALWAYS">
+                                             <children><Label styleClass="summary-icon" text="◇" /><Label styleClass="summary-title" text="Kendaraan" />
+                                                <Label styleClass="summary-description" text="Perbarui katalog kendaraan yang dijual." wrapText="true" />
+                                                <Button onAction="#handleKelolaProduk" styleClass="card-link" text="Kelola kendaraan  →" /></children>
+                                          </VBox>
+                                       </children>
+                                    </HBox>
+                                 </children>
+                              </VBox>
+                              <VBox spacing="12.0">
+                                 <children>
+                                    <Label styleClass="section-heading" text="Pengelolaan" />
+                                    <HBox spacing="14.0">
+                                       <children>
+                                          <Button maxWidth="Infinity" onAction="#handleKelolaSeller" styleClass="management-card" HBox.hgrow="ALWAYS" text="♧   Data Seller       Kelola informasi tim penjualan" />
+                                          <Button maxWidth="Infinity" onAction="#handleKelolaPenjualan" styleClass="management-card" HBox.hgrow="ALWAYS" text="▤   Riwayat &amp; SPK       Lihat transaksi dan cetak SPK" />
+                                       </children>
+                                    </HBox>
+                                 </children>
+                              </VBox>
+                           </children>
+                        </VBox>
+                     </content>
+                  </Tab>
+               </tabs>
+            </TabPane>
+         </children>
+      </VBox>
+   </center>
+</BorderPane>

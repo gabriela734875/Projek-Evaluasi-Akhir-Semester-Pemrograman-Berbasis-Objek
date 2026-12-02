@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="12.0" styleClass="data-page" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controller.SellerController">
+   <padding>
+      <Insets bottom="15.0" left="20.0" right="20.0" top="15.0" />
+   </padding>
+   <children>
+      <Label styleClass="page-title" text="Data Seller" />
+      <Label styleClass="page-subtitle" text="Atur akun dan informasi tim penjualan." />
+      <GridPane styleClass="form-card" hgap="12.0" vgap="10.0">
+         <columnConstraints>
+            <ColumnConstraints minWidth="90.0" />
+            <ColumnConstraints hgrow="ALWAYS" />
+            <ColumnConstraints minWidth="90.0" />
+            <ColumnConstraints hgrow="ALWAYS" />
+         </columnConstraints>
+         <children>
+            <Label text="ID Seller:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+            <TextField fx:id="txtIdSeller" promptText="contoh: S___" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+            <Label text="Nama:" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+            <TextField fx:id="txtNama" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+
+            <Label text="Jabatan:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+            <TextField fx:id="txtJabatan" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            <Label text="No. Telepon:" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+            <TextField fx:id="txtTelp" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+
+            <Label text="Alamat:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+            <TextField fx:id="txtAlamat" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+            <Label text="Email:" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+            <TextField fx:id="txtEmail" GridPane.columnIndex="3" GridPane.rowIndex="2" />
+
+            <Label text="Username:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+            <TextField fx:id="txtUsername" promptText="untuk login" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+            <Label text="Password:" GridPane.columnIndex="2" GridPane.rowIndex="3" />
+            <PasswordField fx:id="txtPassword" promptText="kosongkan jika tidak diubah" GridPane.columnIndex="3" GridPane.rowIndex="3" />
+         </children>
+      </GridPane>
+      <HBox styleClass="action-toolbar" spacing="10.0">
+         <children>
+            <Button onAction="#handleSimpan" styleClass="custom-button" text="Simpan" />
+            <Button onAction="#handleUbah" styleClass="custom-button" text="Ubah" />
+            <Button onAction="#handleHapus" styleClass="custom-button" text="Hapus" />
+            <Button onAction="#handleBersih" styleClass="plain-button" text="Bersihkan" />
+         </children>
+      </HBox>
+      <TableView fx:id="tableSeller" styleClass="table-card" prefHeight="360.0" VBox.vgrow="ALWAYS">
+         <columns>
+            <TableColumn fx:id="colIdSeller" prefWidth="90.0" text="ID Seller" />
+            <TableColumn fx:id="colNama" prefWidth="150.0" text="Nama" />
+            <TableColumn fx:id="colUsername" prefWidth="170.0" text="Username" />
+            <TableColumn fx:id="colJabatan" prefWidth="130.0" text="Jabatan" />
+            <TableColumn fx:id="colAlamat" prefWidth="170.0" text="Alamat" />
+            <TableColumn fx:id="colTelp" prefWidth="120.0" text="No. Telepon" />
+            <TableColumn fx:id="colEmail" prefWidth="150.0" text="Email" />
+         </columns>
+      </TableView>
+   </children>
+</VBox>

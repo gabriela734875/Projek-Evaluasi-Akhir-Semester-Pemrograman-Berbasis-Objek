@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane styleClass="login-screen" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="controller.LoginController">
+   <children>
+      <VBox alignment="CENTER_LEFT" maxWidth="360.0" spacing="13.0" styleClass="login-card">
+         <padding><Insets bottom="32.0" left="34.0" right="34.0" top="30.0" /></padding>
+         <children>
+            <Label styleClass="login-mark" text="A" />
+            <Label styleClass="login-kicker" text="AUTOHAUS  •  Sistem Pemesanan Kendaraan" />
+            <Label styleClass="login-title" text="Selamat datang" />
+            <Label styleClass="info-label" text="Masuk untuk mengelola pemesanan kendaraan." wrapText="true" />
+            <VBox spacing="6.0">
+               <children>
+                  <Label styleClass="field-label" text="Username" />
+                  <TextField fx:id="txtUsername" onAction="#handleLogin" promptText="Masukkan username" />
+               </children>
+            </VBox>
+            <VBox spacing="6.0">
+               <children>
+                  <Label styleClass="field-label" text="Password" />
+                  <PasswordField fx:id="txtPassword" onAction="#handleLogin" promptText="Masukkan password" />
+               </children>
+            </VBox>
+            <Label fx:id="lblError" styleClass="error-label" wrapText="true" />
+            <Button defaultButton="true" maxWidth="Infinity" onAction="#handleLogin" styleClass="login-button" text="Masuk" />
+         </children>
+      </VBox>
+   </children>
+</StackPane>
